@@ -1,0 +1,20 @@
+# T4, клієнт C: некоректні запити. Після кожної помилки сеанс працює далі.
+ECHO T4.1 unknown operation
+FOO 1
+ECHO T4.2 invalid arguments
+OBS X1 M3 100 10 OK
+OBS X2 M1 abc 10 OK
+OBS X3 M1 100 10 MAYBE
+STATS
+SUB_ALERT M9
+ECHO T4.3 malformed frames
+RAW HELLO WORLD
+RAW REQ;1;C;PROBE;old-id
+ECHO T4.4 repeated application id
+OBS T4A M2 120 5 OK
+OBS T4A M2 120 5 OK
+PAUSE now start a second client with --id C in another terminal, then come back
+ECHO T4.5 the session still works after all errors
+PROBE alive-after-errors
+STATS M2
+QUIT

@@ -1,0 +1,18 @@
+# T2, клієнт C: підписка на всі попередження, власне вимірювання E4,
+# очікування рівно двох SLOW (E2, E5), підсумки, повтор E2 і ms=-1.
+# Запускати ПЕРШИМ, потім A і B (t2_A.txt, t2_B.txt).
+ECHO step 1: C subscribes to ALL alerts
+SUB_ALERT ALL
+OBS E4 M2 200 30 OK
+ECHO now start A and B scripts in other terminals
+WAIT_EVT SLOW 2 120000
+ECHO step 2: totals after all observations
+STATS M1
+STATS M2
+ECHO step 4: repeated E2 and ms=-1 must be rejected
+OBS E2 M1 300 40 OK
+OBS E6 M1 -1 10 OK
+ECHO totals must not change
+STATS M1
+STATS M2
+QUIT

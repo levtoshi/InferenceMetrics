@@ -1,0 +1,12 @@
+# T3, клієнт C: підписка на M1, запити стану і PROBE під час
+# конкурентного надсилання від A і B (scripts/t3_ab.sh).
+SUB_ALERT M1
+ECHO now run scripts/t3_ab.sh in another terminal
+WAIT_EVT SLOW 1 120000
+ECHO A and B are sending - state request during the load
+STATS M1
+PROBE t3-c-1
+WAIT_EVT SLOW 50 30000
+ECHO final state: expected total=100 ok=100 err=0 mean_ms=250 tokens=1500
+STATS M1
+QUIT
