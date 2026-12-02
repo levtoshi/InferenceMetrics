@@ -337,9 +337,9 @@ struct Session {
 };
 
 std::string helper_error_text(Helper::Status st) {
-    if (st == Helper::NOT_SENT) return "helper down, not sent";
-    if (st == Helper::TIMEOUT) return "no reply within 5 s, result unknown";
-    return "helper exited before reply, result unknown";
+    if (st == Helper::NOT_SENT) return "helper down - not sent";
+    if (st == Helper::TIMEOUT) return "no reply within 5 s - result unknown";
+    return "helper exited before reply - result unknown";
 }
 
 // Повертає false, якщо з'єднання треба закрити (QUIT).
@@ -372,7 +372,7 @@ bool handle_line(Session& s, const std::string& line) {
 
     if (op == "HELLO") {
         if (s.bound) { finish("ERR;BAD_STATE", cid, "already bound"); return true; }
-        if (!a.empty() || !valid_client_id(cid)) { finish("ERR;BAD_REQUEST", cid, "client_id must be A,B,C,L1..L10"); return true; }
+        if (!a.empty() || !valid_client_id(cid)) { finish("ERR;BAD_REQUEST", cid, "client_id must be A|B|C|L1..L10"); return true; }
         {
             std::lock_guard<std::mutex> lk(g_state_mu);
             if (g_by_id.count(cid)) {
