@@ -24,6 +24,7 @@
 #include <iostream>
 #include <map>
 #include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <sstream>
 #include <string>
 #include <sys/socket.h>
@@ -55,6 +56,8 @@ int connect_server(int port) {
         close(fd);
         return -1;
     }
+    int nodelay = 1;   // короткі запити надсилаються без затримки Nagle
+    setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &nodelay, sizeof(nodelay));
     return fd;
 }
 

@@ -24,6 +24,7 @@
 #include <map>
 #include <memory>
 #include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <poll.h>
 #include <pthread.h>
 #include <set>
@@ -611,6 +612,10 @@ int main(int argc, char** argv) {
         }
         timeval tv{3, 0};   // запис клієнту не довше 3 с, інакше - від'єднання
         setsockopt(cfd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+        // Без алгоритму Nagle: короткі рядки (EVT, потім RES) ідуть одразу,
+        // без очікування ACK, яке разом із затриманим ACK давало ~40 мс затримки.
+        int nodelay = 1;
+        setsockopt(cfd, IPPROTO_TCP, TCP_NODELAY, &nodelay, sizeof(nodelay));
         char ip[INET_ADDRSTRLEN] = "?";
         inet_ntop(AF_INET, &peer.sin_addr, ip, sizeof(ip));
 
