@@ -30,7 +30,7 @@
 ## Збирання і запуск
 
 ```bash
-sudo apt install -y build-essential git
+sudo apt install -y build-essential git bsdextrautils
 git clone https://github.com/levtoshi/InferenceMetrics.git
 cd InferenceMetrics
 make                       # Release, -O2; результат у build/
@@ -161,7 +161,7 @@ time,N,S,E,T_s,RTT_avg_ms,S_per_T,server_cpu_ms,server_ram_kb
 | T4 валідація | `scenarios/t4_C.txt`, на паузі - другий клієнт з `--id C` |
 | T5 розрив | закрити клієнт B через Ctrl+C, клієнт A продовжує роботу, B підключається знову |
 | T6 помічник | `kill <helper_pid>`, далі PROBE/STATS/OBS -> `HELPER_ERROR` без зависання |
-| T7 навантаження | `server --quiet` і `client --bench N` для N = 1, 5, 10 |
+| T7 навантаження | `scripts/t7_all.sh`: для N = 1, 5, 10 по 3 запуски, перед кожним новий `server --quiet`, потім `client --bench N` |
 
 T7: після HELLO всіх N з'єднань клієнт запитує `SRVSTAT` і запускає відлік. Кожне з'єднання (окремий потік L1...LN) надсилає 50 PROBE з різними token, кожен наступний - після відповіді на попередній. RTT міряється за `steady_clock` (монотонний годинник). T - від старту до завершення останнього потоку. Після серії, ще до відключення, клієнт знову запитує `SRVSTAT`: CPU сервера - різниця `CLOCK_PROCESS_CPUTIME_ID` (user + kernel), RAM - `VmRSS` з `/proc/self/status`.
 
